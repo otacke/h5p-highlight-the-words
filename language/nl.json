@@ -2,8 +2,7 @@
   "semantics": [
     {
       "label": "Taakomschrijving",
-      "description": "Beschrijf hier je taak.",
-      "font": {}
+      "description": "Beschrijf hier je taak."
     },
     {
       "label": "Tekst",
@@ -30,9 +29,7 @@
           },
           {
             "label": "Kleur",
-            "description": "De kleur van de accentueer optie",
-            "default": "#fce900",
-            "spectrum": {}
+            "description": "De kleur van de accentueer optie"
           },
           {
             "label": "Beschrijving",

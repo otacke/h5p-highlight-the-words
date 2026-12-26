@@ -2,8 +2,7 @@
   "semantics": [
     {
       "label": "Aufgabenbeschreibung",
-      "description": "Beschreibe hier die Aufgabe.",
-      "font": {}
+      "description": "Beschreibe hier die Aufgabe."
     },
     {
       "label": "Text",
@@ -30,9 +29,7 @@
           },
           {
             "label": "Farbe",
-            "description": "Farbe für diese Markierungsoption",
-            "default": "#fce900",
-            "spectrum": {}
+            "description": "Farbe für diese Markierungsoption"
           },
           {
             "label": "Beschreibung",

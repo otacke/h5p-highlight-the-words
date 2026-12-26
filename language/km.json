@@ -2,8 +2,7 @@
   "semantics": [
     {
       "label": "Task description",
-      "description": "Describe your task here.",
-      "font": {}
+      "description": "Describe your task here."
     },
     {
       "label": "Text",
@@ -30,9 +29,7 @@
           },
           {
             "label": "Color",
-            "description": "Color for this highlight option",
-            "default": "#fce900",
-            "spectrum": {}
+            "description": "Color for this highlight option"
           },
           {
             "label": "Description",

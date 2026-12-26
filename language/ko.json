@@ -2,8 +2,7 @@
   "semantics": [
     {
       "label": "과제 설명",
-      "description": "과제를 여기에 설명합니다.",
-      "font": {}
+      "description": "과제를 여기에 설명합니다."
     },
     {
       "label": "텍스트",
@@ -30,9 +29,7 @@
           },
           {
             "label": "색깔",
-            "description": "이 하이라이트 옵션의 색상",
-            "default": "#fce900",
-            "spectrum": {}
+            "description": "이 하이라이트 옵션의 색상"
           },
           {
             "label": "설명",

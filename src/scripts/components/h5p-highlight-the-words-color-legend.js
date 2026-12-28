@@ -43,7 +43,7 @@ export default class HighlightTheWordsColorLegend {
 
       const colorLabel = document.createElement('div');
       colorLabel.classList.add('h5p-highlight-the-words-color-label');
-      colorLabel.innerHTML = option.description;
+      colorLabel.innerText = option.description;
       colorDescription.appendChild(colorLabel);
 
       colorLegendWrapper.appendChild(colorDescription);

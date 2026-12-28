@@ -59,10 +59,10 @@ export default class HighlightTheWords extends H5P.Question {
 
     // Sanitize a11y and l10n
     for (let phrase in this.params.a11y) {
-      this.params.a11y[phrase] = Util.stripHTML(Util.htmlDecode(this.params.a11y[phrase]));
+      this.params.a11y[phrase] = Util.toPlainText(this.params.a11y[phrase]);
     }
     for (let phrase in this.params.l10n) {
-      this.params.l10n[phrase] = Util.stripHTML(Util.htmlDecode(this.params.l10n[phrase]));
+      this.params.l10n[phrase] = Util.toPlainText(this.params.l10n[phrase]);
     }
 
     // Sanitize highlight options
@@ -77,7 +77,7 @@ export default class HighlightTheWords extends H5P.Question {
       })
       .map((option) => {
         // Prepare for display
-        option.description = Util.stripHTML(Util.htmlDecode(option.description || '&nbsp;'));
+        option.description = Util.toPlainText(option.description || '&nbsp;');
         option.color = Util.computeTextColor(option.backgroundColor);
         return option;
       })

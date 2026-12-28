@@ -1,9 +1,40 @@
 // Import required classes
 import HighlightTheWordsContent from './h5p-highlight-the-words-content.js';
 import Util from './h5p-highlight-the-words-util.js';
+import { sanitizePreviousState } from '@services/sanitize.js';
 
 /** @constant {number} FULLSCREEN_DELAY_MS Timeout delay for fullscreen mode. */
 const FULLSCREEN_DELAY_MS = 150;
+
+/**
+ * Sanitize color from previous state.
+ * @param {string} color Color.
+ * @returns {string|undefined} Hex color, empty string (used by eraser) or undefined if invalid.
+ */
+const sanitizeColor = (color) => /^(#[0-9a-f]{3,8})?$/i.test(color) ? String(color) : undefined;
+
+/** @constant {object} SELECTION_SCHEMA Schema for sanitizing a selection. */
+const SELECTION_SCHEMA = {
+  name: 'string',
+  text: 'string',
+  start: 'number',
+  end: 'number',
+  backgroundColor: sanitizeColor,
+  color: sanitizeColor,
+  score: 'number',
+};
+
+/** @constant {object} PREVIOUS_STATE_SCHEMA Schema for sanitizing the previous state. */
+const PREVIOUS_STATE_SCHEMA = {
+  colors: {
+    backgroundColor: sanitizeColor,
+    color: sanitizeColor,
+  },
+  // Incomplete selections cannot be displayed
+  selections: (selections) => sanitizePreviousState(selections, [SELECTION_SCHEMA])?.filter((selection) => {
+    return ['start', 'end', 'backgroundColor', 'color'].every((key) => selection?.[key] !== undefined);
+  }),
+};
 
 /**
  * Main class.
@@ -99,7 +130,7 @@ export default class HighlightTheWords extends H5P.Question {
     this.languageTag = Util.formatLanguageCode(defaultLanguage);
 
     // this.previousState now holds the saved content state of the previous session
-    this.previousState = this.extras.previousState || {};
+    this.previousState = sanitizePreviousState(this.extras.previousState, PREVIOUS_STATE_SCHEMA) ?? {};
   }
 
   /**

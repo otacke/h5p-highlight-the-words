@@ -30,7 +30,7 @@ const testCasesStripHTML = [
 
 for (let i = 0; i < testCasesStripHTML.length; i++) {
   test('Does' + testCasesStripHTML[i].html + ' be turned into ' + testCasesStripHTML[i].result, () => {
-    expect(Util.stripHTML(
+    expect(Util.toPlainText(
       testCasesStripHTML[i].html
     )).toBe(testCasesStripHTML[i].result);
   });
